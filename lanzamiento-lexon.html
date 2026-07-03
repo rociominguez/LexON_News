@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo lanzamiento en LexON · 11 y 12 de julio</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --ink-soft: #3d4a63;
+      --muted: #6a7488;
+      --line: #e4e7ee;
+      --paper: #ffffff;
+      --bg: #fbfbfd;
+      --accent: #c8102e;        /* rojo Lefebvre */
+      --accent-soft: #fbe9ec;
+      --gold: #a67c00;
+      --gold-soft: #fdf6e3;
+      --shell: 720px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: var(--shell); margin: 0 auto; padding: 0 24px; }
+
+    /* ---- Cabecera ---- */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .brand {
+      max-width: var(--shell);
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .logo span { color: var(--accent); }
+    .kicker {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---- Hero ---- */
+    .hero { padding: 56px 0 40px; }
+    .eyebrow {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+      margin: 0 0 20px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .lead {
+      font-size: 19px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 34em;
+    }
+
+    /* ---- Aviso protagonista: la ventana de indisponibilidad ---- */
+    .window {
+      margin: 40px 0;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .window-head {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 18px 26px 0;
+    }
+    .window-body { padding: 8px 26px 24px; }
+    .window-dates {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      margin: 6px 0 14px;
+    }
+    .window-body p { margin: 0 0 10px; font-size: 17px; color: var(--ink-soft); }
+    .window-body p:last-child { margin-bottom: 0; }
+    .back {
+      display: inline-block;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a7a3c;
+      background: #e9f6ee;
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-top: 6px;
+    }
+    .cta-line {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ---- Secciones ---- */
+    section { padding: 8px 0; }
+    h2 {
+      font-size: 15px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 44px 0 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .features { list-style: none; padding: 0; margin: 0; }
+    .feature {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .feature:last-child { border-bottom: none; }
+    .feature .num {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+    .feature h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .feature p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+    .benefits {
+      columns: 2;
+      column-gap: 40px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .benefits li {
+      padding: 10px 0 10px 22px;
+      position: relative;
+      break-inside: avoid;
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+    .benefits li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 18px;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .security {
+      margin: 40px 0 8px;
+      padding: 22px 26px;
+      background: var(--gold-soft);
+      border: 1px solid #f0e4c0;
+      border-radius: 4px;
+    }
+    .security h2 {
+      border: none;
+      color: var(--gold);
+      margin: 0 0 8px;
+      padding: 0;
+    }
+    .security p { margin: 0; color: #6b5a1f; font-size: 16px; }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 56px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 15px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    footer strong { color: var(--ink); font-weight: 700; }
+
+    @media (max-width: 620px) {
+      h1 { font-size: 32px; }
+      .lead { font-size: 17px; }
+      .benefits { columns: 1; }
+      .window-dates { font-size: 22px; }
+      .hero { padding: 40px 0 24px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero > *, .window { animation: rise .6s ease both; }
+      .window { animation-delay: .1s; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">Lex<span>ON</span></div>
+      <div class="kicker">Lefebvre</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Nuevo lanzamiento</p>
+      <h1>Novedades en LexON: qué llega y cuándo podrás usarlas</h1>
+      <p class="lead">
+        El fin de semana del 11 y 12 de julio incorporamos nuevas funcionalidades a LexON
+        y reforzamos su base técnica. Aquí tienes lo que cambia y cómo te afecta.
+      </p>
+    </div>
+
+    <div class="window">
+      <div class="window-head">Cuándo y cómo te afecta</div>
+      <div class="window-body">
+        <div class="window-dates">Sábado 11 y domingo 12 de julio</div>
+        <p>Estaremos trabajando todo el fin de semana en el lanzamiento, así que <strong>no podrás acceder a LexON durante esos dos días.</strong></p>
+        <p><span class="back">Disponible de nuevo el lunes 13 a primera hora</span></p>
+        <p class="cta-line" style="margin-top:16px;">Deja resueltas tus gestiones antes del viernes 10.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>Qué incorpora</h2>
+      <ul class="features">
+        <li class="feature">
+          <div class="num">01</div>
+          <div>
+            <h3>Organización de órganos</h3>
+            <p>Estructura y gestiona la información de forma más clara y ordenada.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="num">02</div>
+          <div>
+            <h3>Tipos de procedimientos</h3>
+            <p>Clasifica y trabaja con los procedimientos según cómo lo necesites.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="num">03</div>
+          <div>
+            <h3>Grupos de permisos</h3>
+            <p>Crea permisos de forma masiva y gestiona los accesos con más agilidad.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="num">04</div>
+          <div>
+            <h3>Privacidad documental por grupos</h3>
+            <p>Asigna la privacidad de los documentos por grupo y reduce el trabajo manual.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Qué ganas</h2>
+      <ul class="benefits">
+        <li>Gestionas permisos y accesos de forma más eficiente.</li>
+        <li>Reduces el trabajo manual en tareas de administración.</li>
+        <li>Tienes más control sobre la privacidad de los documentos.</li>
+        <li>Organizas mejor la información y los procedimientos.</li>
+        <li>Trabajas sobre una base técnica preparada para lo que viene.</li>
+      </ul>
+    </section>
+
+    <div class="security">
+      <h2>Tu información está protegida</h2>
+      <p>No se verá afectada por el lanzamiento. Como siempre, hacemos copia de seguridad antes de la intervención.</p>
+    </div>
+
+    <footer>
+      Gracias por tu colaboración.<br>
+      <strong>El equipo de LexON</strong>
+    </footer>
+  </main>
+</body>
+</html>
